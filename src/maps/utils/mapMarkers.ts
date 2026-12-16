@@ -1,8 +1,8 @@
-import type { GebetaMapRef } from '@gebeta/tiles';
+import type { GebetaMap3DRef } from '../components/GebetaMap3D';
 import type { Coordinates } from '../hooks/useGeolocation';
 
 export function addLocationMarker(
-  mapRef: GebetaMapRef,
+  mapRef: Pick<GebetaMap3DRef, 'addImageMarker' | 'clearMarkers'>,
   location: Coordinates,
   label: string = 'Your Location',
   markerIcon: string = '/pin.svg'

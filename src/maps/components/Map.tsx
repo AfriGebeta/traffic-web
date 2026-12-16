@@ -1,7 +1,8 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import GebetaMap from "@gebeta/tiles";
-import type { GebetaMapRef, MapMouseEvent } from "@gebeta/tiles";
+import type { MapMouseEvent } from "@gebeta/js";
+import { GebetaMap3D } from "./GebetaMap3D";
+import type { GebetaMap3DRef } from "./GebetaMap3D";
 import { LocationButton } from "./LocationButton";
 import { MapStyleButton } from "./MapStyleButton";
 import { SearchBox } from "./SearchBox";
@@ -35,43 +36,6 @@ import { useMapViewSync } from "../hooks/useMapViewSync";
 
 const apiKey = import.meta.env.VITE_GEBETA_API_KEY;
 
-async function processGebetaStyle(styleUrl: string, apiKey: string) {
-  const response = await fetch(styleUrl);
-  const style = await response.json();
-
-  //replacing 
-  if (style.sources) {
-    Object.keys(style.sources).forEach(sourceKey => {
-      const source = style.sources[sourceKey];
-
-      if (source.tiles && Array.isArray(source.tiles)) {
-        source.tiles = source.tiles.map((tile: string) => {
-          const processed = tile.replace('~~TILE_ENDPOINT~~', 'https://tiles.gebeta.app/tiles');
-          const separator = processed.includes('?') ? '&' : '?';
-          return `${processed}${separator}apiKey=${apiKey}`;
-        });
-      }
-
-      if (source.url) {
-        source.url = source.url.replace('~~TILE_ENDPOINT~~', 'https://tiles.gebeta.app/tiles');
-        const separator = source.url.includes('?') ? '&' : '?';
-        source.url = `${source.url}${separator}apiKey=${apiKey}`;
-      }
-    });
-  }
-
-
-  if (style.glyphs) {
-    style.glyphs = style.glyphs.replace('~~TILE_ENDPOINT~~', 'https://tiles.gebeta.app/tiles');
-  }
-
-  if (style.sprite) {
-    style.sprite = style.sprite.replace('~~TILE_ENDPOINT~~', 'https://tiles.gebeta.app/tiles');
-  }
-
-  return style;
-}
-
 interface MapLibreInstance {
   flyTo: (options: {
     center: [number, number];
@@ -80,7 +44,6 @@ interface MapLibreInstance {
     speed: number;
     curve: number;
   }) => void;
-  setStyle: (styleUrl: string | Record<string, unknown>) => void;
   getCanvas?: () => HTMLCanvasElement;
   queryRenderedFeatures: (point: { x: number; y: number }) => any[];
   addSource: (id: string, config: any) => void;
@@ -107,7 +70,7 @@ interface MapInstance {
 }
 
 export function Map() {
-  const mapRef = useRef<GebetaMapRef>(null);
+  const mapRef = useRef<GebetaMap3DRef>(null);
   const { isLocating, getCurrentLocation } = useGeolocation();
   const { results, isSearching, search, clearResults } = useSearch();
   const {
@@ -839,38 +802,14 @@ export function Map() {
     };
   }, [isPickingOnMap]);
 
-  const handleStyleChange = async (styleUrl: string) => {
-    setMapStyle(styleUrl);
-
-    if (mapRef.current) {
-      const map = mapRef.current as unknown as MapInstance;
-      const mapInstance = map.getMapInstance();
-
-      if (mapInstance && mapInstance.setStyle) {
-        let actualStyleUrl =
-          styleUrl === "default"
-            ? "https://tiles.gebeta.app/styles/standard/style.json"
-            : styleUrl;
-
-        if (actualStyleUrl.includes('tiles.gebeta.app/styles')) {
-          try {
-            const processedStyle = await processGebetaStyle(actualStyleUrl, apiKey);
-            mapInstance.setStyle(processedStyle);
-          } catch (error) {
-            console.error("Error processing style:", error);
-          }
-        } else {
-          mapInstance.setStyle(actualStyleUrl);
-        }
-      } else {
-        console.error("Map style not available");
-      }
-    }
+  const handleStyleChange = (style: string) => {
+    setMapStyle(style);
+    mapRef.current?.setMapStyle(style);
   };
 
   return (
     <div className="h-screen w-screen overflow-hidden relative">
-      <GebetaMap
+      <GebetaMap3D
         ref={mapRef}
         apiKey={apiKey}
         center={center}   // was [38.7685, 9.0161]

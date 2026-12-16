@@ -10,6 +10,9 @@ const MAP_STYLES = [
   { name: 'Default', value: 'default', image: '/assets/default.JPG' },
   { name: 'Custom', value: 'https://tiles.gebeta.app/styles/standard/light.json', image: '/assets/custom.JPG' },
   { name: 'Dark', value: 'https://tiles.gebeta.app/styles/standard/dark.json', image: '/assets/dark.JPG' },
+  { name: '3D Modern', value: '3d-modern', image: '/assets/3d-modern.jpg' },
+  { name: '3D Light', value: '3d-light', image: '/assets/3d-light.jpg' },
+  { name: '3D Dark', value: '3d-dark', image: '/assets/3d-dark.jpg' },
   { name: 'Satellite', value: 'https://tiles.gebeta.app/styles/raster/raster.json', image: '/assets/raster.JPG' },
 ];
 
