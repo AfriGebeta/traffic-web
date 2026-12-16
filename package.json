@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@gebeta/js": "link:../../../../personal/Gebeta-SDK-JS-3d/packages/client/js",
+    "@gebeta/js": "file:vendor/gebeta-js-3.3.0-3d.tgz",
     "@gebeta/tiles": "^2.1.5",
     "@radix-ui/react-popover": "^1.1.15",
     "@tailwindcss/vite": "^4.1.18",
@@ -26,6 +26,7 @@
     "react-router-dom": "^7.13.0",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.18",
+    "three": "^0.170.0",
     "vaul": "^1.1.2"
   },
   "devDependencies": {

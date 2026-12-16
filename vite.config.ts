@@ -9,7 +9,6 @@ export default defineConfig({
     host: true,
     port: 3000,
     allowedHosts: ["262e-102-213-68-58.ngrok-free.app"],
-    fs: { allow: [".", "../../../../personal/Gebeta-SDK-JS-3d"] },
   },
   plugins: [react(), tailwindcss()],
   resolve: {
