@@ -104,9 +104,11 @@ export const GebetaMap3D = forwardRef<GebetaMap3DRef, GebetaMap3DProps>(
           if (style in THEMES_3D) {
             const theme = THEMES_3D[style as keyof typeof THEMES_3D];
             sdk.setBuildings3D(options3D(theme));
+            // Models draw under the labels, so a landmark never cuts a place's name in half.
             landmarksRef.current ??= new LandmarksLayer(map, {
               modelsUrl: MODELS_URL,
               hotspots: true,
+              occludeLabels: false,
             });
             if (!is3DRef.current) {
               map.easeTo({
